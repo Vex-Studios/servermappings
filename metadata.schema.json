@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/BattleClientt/ServerMappings/main/metadata.schema.json",
+  "title": "Ficha de servidor do Vex Server Mappings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "addresses",
+    "primaryAddress",
+    "gameTypes",
+    "primaryColor",
+    "secondaryColor",
+    "minecraftVersions",
+    "primaryMinecraftVersion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "O caminho deste schema, para o editor conferir a ficha."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]{2,32}$",
+      "description": "Igual ao nome da pasta."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 32,
+      "description": "O nome do servidor, como aparece no Discord e no client."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 80,
+      "description": "Uma frase sobre o servidor."
+    },
+    "addresses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Os domínios raiz do servidor, sem subdomínio (ex.: rede.com.br)."
+    },
+    "primaryAddress": {
+      "type": "string",
+      "description": "O endereço de entrar (pode ter subdomínio)."
+    },
+    "gameTypes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "Adventure",
+          "Anarchy",
+          "BedWars",
+          "BoxPvP",
+          "Casual",
+          "Competitive",
+          "Creative",
+          "Crystal PvP",
+          "Duels",
+          "Factions",
+          "Hardcore",
+          "HCF",
+          "KitPvP",
+          "Lifesteal",
+          "Minigames",
+          "MMORPG",
+          "Modded",
+          "OneBlock",
+          "Parkour",
+          "Practice",
+          "Prison",
+          "PvE",
+          "PvP",
+          "RankUp",
+          "Roleplay",
+          "Skyblock",
+          "SkyWars",
+          "Soup PvP",
+          "Survival",
+          "Towny",
+          "UHC",
+          "Vanilla"
+        ]
+      },
+      "description": "Os tipos de jogo do servidor."
+    },
+    "primaryGameType": {
+      "enum": [
+        "Adventure",
+        "Anarchy",
+        "BedWars",
+        "BoxPvP",
+        "Casual",
+        "Competitive",
+        "Creative",
+        "Crystal PvP",
+        "Duels",
+        "Factions",
+        "Hardcore",
+        "HCF",
+        "KitPvP",
+        "Lifesteal",
+        "Minigames",
+        "MMORPG",
+        "Modded",
+        "OneBlock",
+        "Parkour",
+        "Practice",
+        "Prison",
+        "PvE",
+        "PvP",
+        "RankUp",
+        "Roleplay",
+        "Skyblock",
+        "SkyWars",
+        "Soup PvP",
+        "Survival",
+        "Towny",
+        "UHC",
+        "Vanilla"
+      ],
+      "description": "O principal, um dos `gameTypes`."
+    },
+    "primaryColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "secondaryColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "minecraftVersions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      }
+    },
+    "primaryMinecraftVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "pt-BR",
+          "pt-PT",
+          "en",
+          "es",
+          "fr",
+          "de",
+          "it",
+          "nl",
+          "pl",
+          "tr",
+          "ru",
+          "ar",
+          "ja",
+          "ko",
+          "zh-CN"
+        ]
+      },
+      "description": "Os idiomas do servidor."
+    },
+    "primaryLanguage": {
+      "enum": [
+        "pt-BR",
+        "pt-PT",
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "tr",
+        "ru",
+        "ar",
+        "ja",
+        "ko",
+        "zh-CN"
+      ]
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "SA",
+          "NA",
+          "EU",
+          "AS",
+          "OC",
+          "AF"
+        ]
+      },
+      "description": "De onde o servidor roda."
+    },
+    "primaryRegion": {
+      "enum": [
+        "SA",
+        "NA",
+        "EU",
+        "AS",
+        "OC",
+        "AF"
+      ]
+    },
+    "website": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Link (website)."
+    },
+    "store": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Link (store)."
+    },
+    "wiki": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Link (wiki)."
+    },
+    "socials": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "discord": {
+          "type": "string",
+          "pattern": "^https://(discord\\.gg|discord\\.com/invite)/[A-Za-z0-9-]+$",
+          "description": "Convite completo"
+        },
+        "youtube": {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9._-]{3,30}$",
+          "description": "Nome do canal com @"
+        },
+        "instagram": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._]{1,30}$",
+          "description": "Só o usuário, sem @"
+        },
+        "tiktok": {
+          "type": "string",
+          "pattern": "^@[A-Za-z0-9._]{2,24}$",
+          "description": "Usuário com @"
+        },
+        "twitter": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{1,15}$",
+          "description": "Só o usuário, sem @"
+        },
+        "twitch": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{4,25}$",
+          "description": "Só o usuário"
+        },
+        "kick": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{3,25}$",
+          "description": "Só o usuário"
+        }
+      }
+    },
+    "votingLinks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://",
+        "description": "A página do servidor no site de votação."
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privacyPolicy": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "privacyPolicy"
+        },
+        "termsOfService": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "termsOfService"
+        },
+        "rules": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "rules"
+        },
+        "support": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "support"
+        }
+      }
+    },
+    "crossplay": {
+      "type": "boolean",
+      "description": "Aceita jogadores do Bedrock."
+    },
+    "offline": {
+      "type": "boolean",
+      "description": "Aceita contas sem login da Microsoft (pirata)."
+    }
+  }
+}

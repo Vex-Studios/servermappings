@@ -1,0 +1,33 @@
+# Confere as fichas: em cada PR, as pastas que mudaram; em main, todas.
+name: Conferir fichas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Testes do validador
+        run: python -m unittest discover -s tests
+      - name: Schema em dia
+        run: python tools/schema.py --check
+      - name: Fichas que mudaram
+        if: github.event_name == 'pull_request'
+        run: python tools/validate.py --changed "origin/${{ github.base_ref }}"
+      - name: Todas as fichas
+        if: github.event_name == 'push'
+        run: python tools/validate.py

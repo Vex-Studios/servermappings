@@ -1,0 +1,53 @@
+# Publica a lista: a cada mudança em main, monta servers.json e as imagens e grava no branch `dist`, de onde o Vex
+# Client e o site leem (https://raw.githubusercontent.com/BattleClientt/ServerMappings/dist/servers.json).
+name: Publicar lista
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Conferir antes de publicar
+        run: python tools/validate.py
+      - name: Montar
+        run: python tools/build.py "$RUNNER_TEMP/dist"
+      - name: Gravar no branch dist
+        env:
+          SOURCE: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin dist >/dev/null; then
+            git fetch --depth 1 origin dist
+            git worktree add "$RUNNER_TEMP/site" origin/dist
+            git -C "$RUNNER_TEMP/site" checkout -B dist
+          else
+            git worktree add --orphan -b dist "$RUNNER_TEMP/site"
+          fi
+          find "$RUNNER_TEMP/site" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$RUNNER_TEMP/dist/." "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nada mudou"
+          else
+            git commit -m "Lista publicada de ${SOURCE::7}"
+            git push origin dist
+          fi
